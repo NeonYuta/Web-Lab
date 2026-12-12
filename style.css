@@ -1,0 +1,80 @@
+/* Universal selector for basic styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Styling for h2 tag */
+h2 {
+    color: #2c3e50; /* Dark blue color */
+    font-family: Arial, sans-serif;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+/* Styling for h3 tag */
+h3 {
+    color: #16a085; /* Teal color */
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 20px;
+    text-transform: uppercase;
+}
+
+/* Styling for horizontal rule */
+hr {
+    border: none;
+    height: 2px;
+    background-color: #3498db; /* Blue color */
+    margin: 20px 0;
+}
+
+/* Styling for p tag */
+p {
+    color: #34495e; /* Grey color */
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* Styling for div tag */
+div {
+    background-color: #ecf0f1; /* Light grey background */
+    border: 1px solid #bdc3c7; /* Border color */
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+
+/* Styling for span tag */
+span {
+    color: #e74c3c; /* Red color */
+    font-weight: bold;
+}
+
+/* Styling for time tag */
+time {
+    color: #9b59b6; /* Purple color */
+    font-style: italic;
+}
+
+/* Styling for img tag */
+img {
+    max-width: 100%;
+    height: auto;
+    border: 2px solid #3498db; /* Blue border */
+    border-radius: 10px;
+}
+
+/* Styling for a tag */
+a {
+    color: #2980b9; /* Blue color */
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: #1f618d; /* Darker blue on hover */
+}
