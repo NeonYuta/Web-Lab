@@ -43,27 +43,22 @@
         <div id="animatedDiv" class="animated-div"></div>
     </div>
 
+    
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script>
         $(document).ready(function () {
             $("#appendText").click(function () {
-                $("#paragraph").append(" This text was appended.");
+                $("#paragraph").append(" This is the appended text.");
             });
-
             $("#appendListItem").click(function () {
-                $("#list").append("<li>New item</li>");
-            });
-
+                $("#list").append("<li>New Item</li>");
+            });            
             $("#animateDiv").click(function () {
-                var $div = $("#animatedDiv");
-                var isExpanded = $div.width() > 100;
-
-                $div.stop(true).animate({
-                    width: isExpanded ? "100px" : "200px",
-                    height: isExpanded ? "100px" : "200px",
-                    opacity: isExpanded ? 1 : 0.5
+                $("#animatedDiv").animate({
+                    width: "200px",
+                    height: "200px"
                 }, 1000, function () {
-                    $div.css("background-color", isExpanded ? "#3498db" : "#2ecc71");
+                    $(this).css("background-color", "#e74c3c");
                 });
             });
         });
