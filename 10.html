@@ -1,0 +1,74 @@
+<!doctype html>
+<head>
+  <title>AJAX Examples</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body{
+      font:16px Arial,sans-serif;
+      background:#f4f4f9;
+      margin:0;
+      padding:24px
+    }
+    main{
+      max-width:600px;
+      margin:auto;
+      padding:20px;
+      background:white;
+      border:1px solid #ddd;
+      border-radius:8px
+    }
+    button{
+      margin:6px;
+      padding:10px 14px;
+      border:0;
+      border-radius:5px;
+      background:#0671d8;
+      color:white;
+      cursor:pointer
+    }
+    pre{
+      display:none;
+      max-height:300px;
+      overflow:auto;
+      padding:12px;
+      background:#f2f6fa;
+      white-space:pre-wrap
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>AJAX Examples</h1>
+    <button id="plain">Load text (XHR)</button>
+    <button id="jquery">Load text (jQuery)</button>
+    <button id="getjson">Load JSON (getJSON)</button>
+    <button id="parse">Parse JSON</button>
+    <pre id="output"></pre>
+  </main>
+  <script>
+    const output = document.querySelector('#output');
+    function show(value) {
+      output.textContent = value;
+      output.style.display = 'block';
+    }
+    document.querySelector('#plain').onclick = () => {
+      const request = new XMLHttpRequest();
+      request.open('GET', 'textfile.txt');
+      request.onload = () => show(request.status === 200 ? request.responseText : 'Error loading text.');
+      request.onerror = () => show('Error loading text.');
+      request.send();
+    };
+    $('#jquery').click(() => $.ajax({url: 'textfile.txt'})
+      .done(show).fail(() => show('Error loading text.')));
+    $('#getjson').click(() => $.getJSON('data.json')
+      .done(data => show(JSON.stringify(data, null, 2)))
+      .fail(() => show('Error loading JSON.')));
+    $('#parse').click(() => $.ajax({url: 'data.json', dataType: 'text'})
+      .done(text => {
+        try { show(JSON.stringify($.parseJSON(text), null, 2)); }
+        catch (error) { show('Error parsing JSON: ' + error.message); }
+      })
+      .fail(() => show('Error loading JSON.')));
+  </script>
+</body>
+</html>
