@@ -1,12 +1,8 @@
 <?php
 $conn = new mysqli("localhost", "root", "", "students");
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
+
 $result = $conn->query("SELECT * FROM students");
-if (!$result) {
-    die("Query failed: " . $conn->error);
-}
+
 $students = $result->fetch_all(MYSQLI_ASSOC);
 
 function selectionSort(&$rows, $key)
